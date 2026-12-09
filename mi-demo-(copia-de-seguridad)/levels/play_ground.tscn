@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c8di41m7bchvs"]
+
+[ext_resource type="PackedScene" uid="uid://bnexl5n2bjxwo" path="res://enemies/blade_trap.tscn" id="1_d4q4u"]
+[ext_resource type="PackedScene" uid="uid://cmhbf22phx5bv" path="res://player/tester_cris.tscn" id="2_8dx3w"]
+[ext_resource type="PackedScene" uid="uid://m7vr80j6oina" path="res://assets/models/ExplosionCabeza.tscn" id="3_dxh4q"]
+[ext_resource type="PackedScene" uid="uid://22sq140qeqw1" path="res://assets/models/explosion_cabeza_2.tscn" id="4_ebl10"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ae8na"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_iu3qw"]
+sky_material = SubResource("ProceduralSkyMaterial_ae8na")
+
+[sub_resource type="Environment" id="Environment_7oj32"]
+background_mode = 2
+sky = SubResource("Sky_iu3qw")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(0.3137255, 0.26666668, 0.22745098, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
+size = Vector2(10, 10)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
+
+[node name="PlayGround" type="Node3D" unique_id=2054170805]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=315333518]
+environment = SubResource("Environment_7oj32")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=976691582]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1003677224]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1956063902]
+material_override = SubResource("StandardMaterial3D_g4v7s")
+mesh = SubResource("PlaneMesh_yf5fn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=875160709]
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1608574088]
+transform = Transform3D(1, 0, 0, 0, 0.8390451, 0.5440619, 0, -0.5440619, 0.8390451, 0, 2.6891456, 2.1035795)
+current = true
+
+[node name="BladeTrap" parent="." unique_id=1718874808 instance=ExtResource("1_d4q4u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -15.299983)
+
+[node name="TesterCris" parent="." unique_id=1880774883 instance=ExtResource("2_8dx3w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08841491, 3.386376, -8.763036)
+
+[node name="Node3D" parent="." unique_id=616924271 instance=ExtResource("3_dxh4q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+
+[node name="ExplosionCabeza2" parent="." unique_id=767921847 instance=ExtResource("4_ebl10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)

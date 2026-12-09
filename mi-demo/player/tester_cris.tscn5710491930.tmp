@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cmhbf22phx5bv"]
+
+[ext_resource type="Script" uid="uid://cl66bihyn6ovf" path="res://player/tester_cris.gd" id="1_b6mtf"]
+[ext_resource type="PackedScene" uid="uid://dnblv73pvy41o" path="res://assets/models/kiwi_character.blend" id="2_model"]
+[ext_resource type="Script" uid="uid://b5pilm886rbb0" path="res://player/movement_state.gd" id="3_pgogr"]
+[ext_resource type="Script" uid="uid://da3tnj1rjvnrw" path="res://player/normal.gd" id="4_lwllj"]
+[ext_resource type="Script" uid="uid://57d2h6roih28" path="res://player/one_arm.gd" id="5_pette"]
+[ext_resource type="Script" uid="uid://crsfuvlbpcr08" path="res://player/no_arm.gd" id="6_r625c"]
+[ext_resource type="Script" uid="uid://c6slqjy1x2wb4" path="res://player/one_leg.gd" id="7_2kb06"]
+[ext_resource type="Script" uid="uid://2yecpl6qwpjf" path="res://player/crawl.gd" id="8_lbeyu"]
+[ext_resource type="Script" uid="uid://k2llv6p5s3r2" path="res://player/crawl_slow.gd" id="9_860ad"]
+[ext_resource type="Script" uid="uid://dtjcko1t2gxa4" path="res://player/torso_roll.gd" id="10_x62mm"]
+[ext_resource type="Script" uid="uid://dafxm63ljaaba" path="res://player/head_only.gd" id="11_ly5x5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.42
+height = 1.8
+
+[node name="TesterCris" type="CharacterBody3D" unique_id=1880774883]
+collision_mask = 5
+script = ExtResource("1_b6mtf")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=2129661123]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="PosePivot" type="Node3D" parent="Visuals" unique_id=1124553484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="RollPivot" type="Node3D" parent="Visuals/PosePivot" unique_id=1995627230]
+
+[node name="Model" parent="Visuals/PosePivot/RollPivot" unique_id=1063206268 instance=ExtResource("2_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=23404445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape_player")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=2114029204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1025525662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.2)
+current = true
+
+[node name="MovementState" type="Node" parent="." unique_id=642195176]
+script = ExtResource("3_pgogr")
+
+[node name="Normal" type="Node" parent="MovementState" unique_id=584125134]
+script = ExtResource("4_lwllj")
+
+[node name="OneArm" type="Node" parent="MovementState" unique_id=2037285443]
+script = ExtResource("5_pette")
+
+[node name="NoArm" type="Node" parent="MovementState" unique_id=634090699]
+script = ExtResource("6_r625c")
+
+[node name="OneLeg" type="Node" parent="MovementState" unique_id=845255701]
+script = ExtResource("7_2kb06")
+
+[node name="Crawl" type="Node" parent="MovementState" unique_id=1102200120]
+script = ExtResource("8_lbeyu")
+
+[node name="CrawlSlow" type="Node" parent="MovementState" unique_id=1534166075]
+script = ExtResource("9_860ad")
+
+[node name="TorsoRoll" type="Node" parent="MovementState" unique_id=858373711]
+script = ExtResource("10_x62mm")
+
+[node name="HeadOnly" type="Node" parent="MovementState" unique_id=1597862961]
+script = ExtResource("11_ly5x5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1619336129]
+
+[node name="Margin" type="MarginContainer" parent="HUD" unique_id=1907810707]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 780.0
+offset_bottom = 54.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Margin" unique_id=433646832]
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="HUD/Margin/VBox" unique_id=674624491]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "WASD mover · ESPACIO saltar · Q rodar · 1–5 desprender · CTRL unir"

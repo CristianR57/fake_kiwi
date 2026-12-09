@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cmhbf22phx5bv"]
+
+[ext_resource type="Script" uid="uid://cl66bihyn6ovf" path="res://player/tester_cris.gd" id="1_b6mtf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_color = Color(0.6797507, 3.3691526e-07, 0.36458227, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[node name="TesterCris" type="CharacterBody3D" unique_id=1880774883]
+script = ExtResource("1_b6mtf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2138115305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_57qmd")
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=23404445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1025525662]
+transform = Transform3D(1, 0, 0, 0, 0.9761603, 0.21705088, 0, -0.21705088, 0.9761603, 0, 2.5366738, 1.1801884)

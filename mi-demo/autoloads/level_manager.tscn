@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://do2yh3c02prcm"]
+
+[ext_resource type="Script" uid="uid://dc1e21qtkmn68" path="res://autoloads/level_manager.gd" id="1_swoet"]
+[ext_resource type="PackedScene" uid="uid://c8di41m7bchvs" path="res://levels/play_ground.tscn" id="2_jmqug"]
+[ext_resource type="PackedScene" uid="uid://bqpnqpj7s5et3" path="res://ui/main_menu/main_menu.tscn" id="2_pgu7l"]
+[ext_resource type="PackedScene" uid="uid://djosstry02pyl" path="res://ui/credits/credits.tscn" id="4_stu7j"]
+
+[node name="LevelManager" type="Node" unique_id=1664079730]
+script = ExtResource("1_swoet")
+levels = Array[PackedScene]([ExtResource("2_jmqug")])
+main_menu = ExtResource("2_pgu7l")
+credits = ExtResource("4_stu7j")

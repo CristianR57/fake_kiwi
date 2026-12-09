@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://22sq140qeqw1"]
+
+[ext_resource type="Script" uid="uid://ydwyejbtm4v5" path="res://assets/models/explosion_cabeza_2.gd" id="1_ivycr"]
+
+[node name="ExplosionCabeza2" type="Node3D" unique_id=767921847]
+script = ExtResource("1_ivycr")

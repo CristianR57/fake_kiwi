@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://djosstry02pyl"]
+
+[ext_resource type="Script" uid="uid://cnja43c7i73h3" path="res://ui/credits/credits.gd" id="1_ydyd3"]
+
+[node name="Credits" type="Control" unique_id=544151080]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ydyd3")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=518150377]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -402.0
+offset_top = -279.0
+offset_right = 402.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[font_size=60][wave][rainbow][center]Credits[/center][/rainbow][/wave][/font_size]
+
+
+
+[font_size=30]
+SFX
+[/font_size]
+VS Button Click 04.mp3
+[font_size=20]
+by Vilkas_Sound
+[/font_size]"
+
+[node name="Skip" type="Button" parent="." unique_id=1694990317]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, -20)
+offset_transform_visual_only = false
+text = "Skip"

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c1mm7ui1hycuk"]
+
+[ext_resource type="Script" uid="uid://dtam3rupltbi6" path="res://player/player_manager.gd" id="1_mjc7x"]
+[ext_resource type="PackedScene" uid="uid://dnykjivs7vcu" path="res://player/body_parts/full_player_body.tscn" id="2_c0tlt"]
+[ext_resource type="PackedScene" uid="uid://b03p6t0trtsf1" path="res://player/body_parts/player_head_legs.tscn" id="2_f0uoe"]
+[ext_resource type="PackedScene" uid="uid://beiq1xsx71swy" path="res://player/body_parts/player_legs.tscn" id="3_f0uoe"]
+[ext_resource type="PackedScene" uid="uid://bi7s7cflioe5k" path="res://player/body_parts/player_torso.tscn" id="4_nb1fj"]
+[ext_resource type="Script" uid="uid://cl0vvthdgvtlt" path="res://player/camera/player_camera_arm.gd" id="6_f0uoe"]
+
+[node name="PlayerManager" type="Node3D" unique_id=1826043221 groups=["player_manager"]]
+script = ExtResource("1_mjc7x")
+
+[node name="PlayerHeadLegs" parent="." unique_id=503689790 groups=["players"] instance=ExtResource("2_f0uoe")]
+unique_name_in_owner = true
+
+[node name="FullPlayerBody" parent="." unique_id=1591314387 groups=["full_player_body", "players"] instance=ExtResource("2_c0tlt")]
+unique_name_in_owner = true
+
+[node name="DetachedHead" parent="FullPlayerBody/Armature/Skeleton/head_bone" parent_id_path=PackedInt32Array(1591314387, 1916198568) index="0" unique_id=637141330 groups=["players"]]
+
+[node name="PlayerLegs" parent="." unique_id=2043457123 groups=["player_legs", "players"] instance=ExtResource("3_f0uoe")]
+unique_name_in_owner = true
+
+[node name="PlayerTorso" parent="." unique_id=318983313 groups=["player_torso", "players"] instance=ExtResource("4_nb1fj")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.87715316, 0)
+
+[node name="MainCameraArm" type="SpringArm3D" parent="." unique_id=1367783950 groups=["main_camera_arm"]]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1.0000001, 0, 1, 0, 1, 0, -4.3711392e-08, 0, 0, 0)
+top_level = true
+collision_mask = 4
+spring_length = 3.0
+script = ExtResource("6_f0uoe")
+
+[node name="MainCamera" type="Camera3D" parent="MainCameraArm" unique_id=1989939223 groups=["main_camera"]]
+unique_name_in_owner = true
+
+[editable path="PlayerHeadLegs"]
+[editable path="FullPlayerBody"]
+[editable path="PlayerLegs"]
+[editable path="PlayerTorso"]
